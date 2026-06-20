@@ -1,0 +1,26 @@
+{
+  "framework": "nextjs",
+  "installCommand": "npm ci --legacy-peer-deps",
+  "buildCommand": "npm run validate:env && npm run db:generate && npm run build:ci",
+  "outputDirectory": ".next",
+  "regions": ["bom1"],
+  "env": {
+    "APP_ENV": "production"
+  },
+  "crons": [
+    {
+      "path": "/api/cron/jobs",
+      "schedule": "*/15 * * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
